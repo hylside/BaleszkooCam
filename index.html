@@ -2,12 +2,15 @@
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
-<title>Üres Közepű Körbefutó Égősoros Facecam Keret</title>
+<title>Prémium Karácsonyi Facecam Keret — Két Télapó Sapkával</title>
 <style>
   :root {
-    --bar-w: 12px;
-    --stripe-a: #e11d2e;
-    --stripe-b: #ffffff;
+    --bar-w: 14px;
+    --stripe-a: #d91627;
+    --stripe-b: #f8fafc;
+    --border-radius: 14px;
+    /* Kapcsold true/false-ra a kamera szélének pontos beállításához */
+    --guide-opacity: 0; /* 0 = rejtett streamben, 0.25 = halvány segédvonal */
   }
 
   * {
@@ -28,10 +31,19 @@
 
   .stage {
     position: relative;
-    width: calc(100% - 76px);
-    height: calc(100% - 76px);
-    margin-top: 14px;
+    width: calc(100% - 84px);
+    height: calc(100% - 84px);
+    margin-top: 16px;
     background: transparent;
+  }
+
+  /* Opcionális belső segédkeret a facecam pontos illesztéséhez */
+  .inner-guide {
+    position: absolute;
+    inset: var(--bar-w);
+    border: 1px dashed rgba(255, 255, 255, var(--guide-opacity));
+    pointer-events: none;
+    z-index: 5;
   }
 
   /* ================= 4 KÜLÖN KERETSÁV (KÖZEPE TELJESEN ÜRES) ================= */
@@ -39,13 +51,16 @@
     background: repeating-linear-gradient(
       -45deg,
       var(--stripe-a) 0px,
-      var(--stripe-a) 14px,
-      var(--stripe-b) 14px,
-      var(--stripe-b) 28px
+      var(--stripe-a) 13px,
+      var(--stripe-b) 13px,
+      var(--stripe-b) 26px
     );
     position: absolute;
     pointer-events: none;
     z-index: 10;
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.35),
+                0 3px 9px rgba(0, 0, 0, 0.5);
   }
 
   .edge-top-bar {
@@ -53,8 +68,7 @@
     left: 0;
     right: 0;
     height: var(--bar-w);
-    border-radius: 10px 10px 0 0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
   }
 
   .edge-bottom-bar {
@@ -62,8 +76,7 @@
     left: 0;
     right: 0;
     height: var(--bar-w);
-    border-radius: 0 0 10px 10px;
-    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.5);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
   }
 
   .edge-left-bar {
@@ -71,7 +84,6 @@
     bottom: var(--bar-w);
     left: 0;
     width: var(--bar-w);
-    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.5);
   }
 
   .edge-right-bar {
@@ -79,104 +91,163 @@
     bottom: var(--bar-w);
     right: 0;
     width: var(--bar-w);
-    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.5);
   }
 
-  /* Mikulás-sapka bal felül */
+  /* Finom dér / jégfény a 4 sarokban */
+  .corner-frost {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    pointer-events: none;
+    z-index: 12;
+    opacity: 0.45;
+  }
+
+  .frost-tl {
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle at 0% 0%, rgba(224, 242, 254, 0.65), transparent 70%);
+  }
+
+  .frost-tr {
+    top: 0;
+    right: 0;
+    background: radial-gradient(circle at 100% 0%, rgba(224, 242, 254, 0.65), transparent 70%);
+  }
+
+  .frost-bl {
+    bottom: 0;
+    left: 0;
+    background: radial-gradient(circle at 0% 100%, rgba(224, 242, 254, 0.55), transparent 70%);
+  }
+
+  .frost-br {
+    bottom: 0;
+    right: 0;
+    background: radial-gradient(circle at 100% 100%, rgba(224, 242, 254, 0.55), transparent 70%);
+  }
+
+  /* Hóréteg a felső és alsó sávon */
+  .snow-cap-top {
+    position: absolute;
+    top: -4px;
+    left: 52px;
+    right: 52px;
+    height: 10px;
+    z-index: 14;
+    pointer-events: none;
+  }
+
+  .snow-cap-bottom {
+    position: absolute;
+    bottom: var(--bar-w);
+    left: 16px;
+    right: 16px;
+    height: 8px;
+    z-index: 14;
+    pointer-events: none;
+  }
+
+  /* ================= KÉT FELSŐ TÉLAPÓ SAPKA ================= */
   .santa-hat {
     position: absolute;
-    top: -46px;
-    left: -38px;
-    width: 92px;
-    height: 92px;
-    transform: rotate(-16deg);
+    top: -48px;
+    width: 98px;
+    height: 98px;
     z-index: 25;
     pointer-events: none;
-    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.65));
+    will-change: transform;
   }
 
-  /* ================= KÖRBEFUTÓ ÉGŐSOR ================= */
+  .santa-hat-left {
+    left: -38px;
+    transform: rotate(-15deg);
+    transform-origin: 45px 76px;
+    animation: hatSwayLeft 6.2s ease-in-out infinite;
+  }
+
+  .santa-hat-right {
+    right: -38px;
+    transform: scaleX(-1) rotate(-15deg);
+    transform-origin: 45px 76px;
+    animation: hatSwayRight 6.2s ease-in-out infinite;
+  }
+
+  @keyframes hatSwayLeft {
+    0%, 100% { transform: rotate(-15deg); }
+    50% { transform: rotate(-11.5deg); }
+  }
+
+  @keyframes hatSwayRight {
+    0%, 100% { transform: scaleX(-1) rotate(-15deg); }
+    50% { transform: scaleX(-1) rotate(-11.5deg); }
+  }
+
+  /* ================= KÖRBEFUTÓ ÉGŐSOR (GPU-KÍMÉLŐ) ================= */
+  .wire-svg {
+    position: absolute;
+    inset: -20px;
+    width: calc(100% + 40px);
+    height: calc(100% + 40px);
+    pointer-events: none;
+    z-index: 18;
+    overflow: visible;
+  }
+
   .string-edge {
     position: absolute;
     pointer-events: none;
     z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
   }
 
   .string-top {
-    top: -12px;
-    left: 28px;
-    right: 16px;
-    height: 24px;
+    top: -10px;
+    left: 48px;
+    right: 48px;
+    height: 28px;
   }
 
   .string-bottom {
-    bottom: -14px;
-    left: 16px;
-    right: 16px;
-    height: 24px;
+    bottom: -16px;
+    left: 18px;
+    right: 18px;
+    height: 28px;
   }
 
   .string-left {
-    top: 22px;
-    bottom: 22px;
-    left: -13px;
-    width: 24px;
-    flex-direction: column;
+    top: 28px;
+    bottom: 24px;
+    left: -14px;
+    width: 28px;
   }
 
   .string-right {
-    top: 22px;
-    bottom: 22px;
-    right: -13px;
-    width: 24px;
-    flex-direction: column;
+    top: 28px;
+    bottom: 24px;
+    right: -14px;
+    width: 28px;
   }
 
-  .string-top::before,
-  .string-bottom::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 5px;
-    height: 2px;
-    background: rgba(20, 24, 30, 0.85);
-    border-radius: 2px;
-  }
-
-  .string-left::before,
-  .string-right::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 11px;
-    width: 2px;
-    background: rgba(20, 24, 30, 0.85);
-    border-radius: 2px;
-  }
-
+  /* Fix radiális gradiens + fényudvar, animációban csak brightness/opacity és finom lengés */
   .bulb {
-    position: relative;
+    position: absolute;
     width: 13px;
-    height: 18px;
-    border-radius: 50% 50% 45% 45% / 35% 35% 65% 65%;
-    transform-origin: top center;
-    animation: colorShift 5.5s infinite linear, bulbBounce 2.6s infinite ease-in-out;
+    height: 19px;
+    border-radius: 50% 50% 46% 46% / 34% 34% 66% 66%;
+    transform-origin: 50% -2px;
+    will-change: transform, filter;
+    animation: colorShift 6s infinite linear, bulbGlow 2.5s infinite ease-in-out, bulbSwing 4s infinite ease-in-out;
   }
 
   .bulb::before {
     content: '';
     position: absolute;
-    top: -3px;
-    left: 3.5px;
-    width: 6px;
-    height: 4px;
-    background: #14181f;
-    border-radius: 2px;
+    top: -4px;
+    left: 3px;
+    width: 7px;
+    height: 5px;
+    background: #1f2937;
+    border-radius: 2px 2px 1px 1px;
   }
 
   .bulb::after {
@@ -185,45 +256,41 @@
     top: 3px;
     left: 3px;
     width: 3.5px;
-    height: 5.5px;
+    height: 6px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.68);
+    background: rgba(255, 255, 255, 0.78);
+    transform: rotate(-12deg);
   }
 
-  .string-left .bulb {
-    transform: rotate(90deg);
-    transform-origin: center;
-  }
-
-  .string-right .bulb {
-    transform: rotate(-90deg);
-    transform-origin: center;
+  @keyframes bulbSwing {
+    0%, 100% { transform: var(--base-rot, rotate(0deg)) rotate(-2.5deg); }
+    50% { transform: var(--base-rot, rotate(0deg)) rotate(2.5deg); }
   }
 
   @keyframes colorShift {
     0%, 100% {
-      background: radial-gradient(circle at 50% 35%, #ff8a80, #ff2e36 72%);
-      box-shadow: 0 0 12px #ff2e36, 0 0 22px rgba(255, 46, 54, 0.75);
+      background: radial-gradient(circle at 45% 38%, #fecaca, #ef4444 65%, #991b1b 100%);
+      box-shadow: 0 0 11px rgba(239, 68, 68, 0.85);
     }
     20% {
-      background: radial-gradient(circle at 50% 35%, #fff3b0, #ffd166 72%);
-      box-shadow: 0 0 12px #ffd166, 0 0 22px rgba(255, 209, 102, 0.75);
+      background: radial-gradient(circle at 45% 38%, #fef08a, #eab308 65%, #854d0e 100%);
+      box-shadow: 0 0 11px rgba(250, 204, 21, 0.85);
     }
     40% {
-      background: radial-gradient(circle at 50% 35%, #a7f3d0, #22c55e 72%);
-      box-shadow: 0 0 12px #22c55e, 0 0 22px rgba(34, 197, 94, 0.75);
+      background: radial-gradient(circle at 45% 38%, #bbf7d0, #22c55e 65%, #166534 100%);
+      box-shadow: 0 0 11px rgba(34, 197, 94, 0.85);
     }
     60% {
-      background: radial-gradient(circle at 50% 35%, #bae6fd, #38bdf8 72%);
-      box-shadow: 0 0 12px #38bdf8, 0 0 22px rgba(56, 189, 248, 0.75);
+      background: radial-gradient(circle at 45% 38%, #bae6fd, #0ea5e9 65%, #075985 100%);
+      box-shadow: 0 0 11px rgba(56, 189, 248, 0.85);
     }
     80% {
-      background: radial-gradient(circle at 50% 35%, #fbcfe8, #f472b6 72%);
-      box-shadow: 0 0 12px #f472b6, 0 0 22px rgba(244, 114, 182, 0.75);
+      background: radial-gradient(circle at 45% 38%, #f5d0fe, #d946ef 65%, #86198f 100%);
+      box-shadow: 0 0 11px rgba(232, 121, 249, 0.85);
     }
   }
 
-  @keyframes bulbBounce {
+  @keyframes bulbGlow {
     0%, 100% { filter: brightness(0.9); }
     50% { filter: brightness(1.22); }
   }
@@ -231,9 +298,9 @@
   /* Hóesés canvas */
   #snow-canvas {
     position: absolute;
-    inset: -26px;
-    width: calc(100% + 52px);
-    height: calc(100% + 52px);
+    inset: -32px;
+    width: calc(100% + 64px);
+    height: calc(100% + 64px);
     pointer-events: none;
     z-index: 16;
   }
@@ -241,93 +308,226 @@
 </head>
 <body>
 
-  <div class="stage">
+  <div class="stage" id="stage">
+    <div class="inner-guide"></div>
+
     <!-- 4 külön keretsáv: középen semmi sincs -->
     <div class="stripe-bg edge-top-bar"></div>
     <div class="stripe-bg edge-bottom-bar"></div>
     <div class="stripe-bg edge-left-bar"></div>
     <div class="stripe-bg edge-right-bar"></div>
 
-    <!-- Mikulás-sapka bal felül -->
-    <svg class="santa-hat" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="hatRed" x1="15" y1="20" x2="95" y2="75" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ff3b47"/>
-          <stop offset="55%" stop-color="#d91627"/>
-          <stop offset="100%" stop-color="#850a15"/>
-        </linearGradient>
-      </defs>
-      <path d="M20 74 C24 24, 72 10, 96 42 C78 46, 70 60, 74 74 Z" fill="url(#hatRed)"/>
-      <circle cx="98" cy="44" r="11.5" fill="#ffffff"/>
-      <circle cx="95" cy="41" r="4" fill="rgba(0,0,0,0.08)"/>
-      <rect x="10" y="67" width="74" height="19" rx="9.5" fill="#ffffff"/>
+    <!-- Finom dér a sarkokban -->
+    <div class="corner-frost frost-tl"></div>
+    <div class="corner-frost frost-tr"></div>
+    <div class="corner-frost frost-bl"></div>
+    <div class="corner-frost frost-br"></div>
+
+    <!-- Hókupacok a kereten -->
+    <svg class="snow-cap-top" viewBox="0 0 400 12" preserveAspectRatio="none">
+      <path d="M0,12 Q25,2 55,8 T120,6 T190,9 T265,5 T335,8 T400,12 Z" fill="#ffffff"/>
+      <path d="M0,12 Q25,5 55,9 T120,8 T190,10 T265,7 T335,9 T400,12 Z" fill="#e2e8f0" opacity="0.55"/>
     </svg>
+
+    <svg class="snow-cap-bottom" viewBox="0 0 400 10" preserveAspectRatio="none">
+      <path d="M0,10 Q40,2 85,7 T175,4 T275,7 T360,3 T400,10 Z" fill="#ffffff" opacity="0.9"/>
+    </svg>
+
+    <!-- Bal felső télapó sapka arany csengővel -->
+    <svg class="santa-hat santa-hat-left" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hatRedL" x1="18" y1="22" x2="98" y2="80" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ff4d5a"/>
+          <stop offset="50%" stop-color="#d91627"/>
+          <stop offset="100%" stop-color="#7f0913"/>
+        </linearGradient>
+        <radialGradient id="furGradL" cx="50%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="80%" stop-color="#f1f5f9"/>
+          <stop offset="100%" stop-color="#cbd5e1"/>
+        </radialGradient>
+        <radialGradient id="bellGradL" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="55%" stop-color="#eab308"/>
+          <stop offset="100%" stop-color="#a16207"/>
+        </radialGradient>
+      </defs>
+      <path d="M22 78 C25 22, 76 10, 102 44 C84 48, 74 62, 78 78 Z" fill="url(#hatRedL)"/>
+      <path d="M46 66 C56 54, 72 46, 94 45" stroke="#850a15" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+      <!-- Kis arany csengő a szőrme szélén -->
+      <circle cx="80" cy="88" r="6.5" fill="url(#bellGradL)"/>
+      <circle cx="80" cy="91.5" r="1.8" fill="#422006"/>
+      <!-- Bolyhos bojt -->
+      <circle cx="103" cy="46" r="12" fill="url(#furGradL)"/>
+      <!-- Szőrme szegély -->
+      <rect x="11" y="70" width="78" height="21" rx="10.5" fill="url(#furGradL)"/>
+    </svg>
+
+    <!-- Jobb felső télapó sapka arany csengővel -->
+    <svg class="santa-hat santa-hat-right" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hatRedR" x1="18" y1="22" x2="98" y2="80" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ff4d5a"/>
+          <stop offset="50%" stop-color="#d91627"/>
+          <stop offset="100%" stop-color="#7f0913"/>
+        </linearGradient>
+        <radialGradient id="furGradR" cx="50%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="80%" stop-color="#f1f5f9"/>
+          <stop offset="100%" stop-color="#cbd5e1"/>
+        </radialGradient>
+        <radialGradient id="bellGradR" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="55%" stop-color="#eab308"/>
+          <stop offset="100%" stop-color="#a16207"/>
+        </radialGradient>
+      </defs>
+      <path d="M22 78 C25 22, 76 10, 102 44 C84 48, 74 62, 78 78 Z" fill="url(#hatRedR)"/>
+      <path d="M46 66 C56 54, 72 46, 94 45" stroke="#850a15" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+      <circle cx="80" cy="88" r="6.5" fill="url(#bellGradR)"/>
+      <circle cx="80" cy="91.5" r="1.8" fill="#422006"/>
+      <circle cx="103" cy="46" r="12" fill="url(#furGradR)"/>
+      <rect x="11" y="70" width="78" height="21" rx="10.5" fill="url(#furGradR)"/>
+    </svg>
+
+    <!-- Ívelt kábel SVG -->
+    <svg class="wire-svg" id="wire-svg"></svg>
 
     <!-- Körbefutó égősor 4 oldalon -->
     <div class="string-edge string-top" id="edge-top"></div>
+    <div class="string-edge string-right" id="edge-right"></div>
     <div class="string-edge string-bottom" id="edge-bottom"></div>
     <div class="string-edge string-left" id="edge-left"></div>
-    <div class="string-edge string-right" id="edge-right"></div>
 
     <canvas id="snow-canvas"></canvas>
   </div>
 
 <script>
+  const stage = document.getElementById('stage');
+  const wireSvg = document.getElementById('wire-svg');
   const topEl = document.getElementById('edge-top');
+  const rightEl = document.getElementById('edge-right');
   const bottomEl = document.getElementById('edge-bottom');
   const leftEl = document.getElementById('edge-left');
-  const rightEl = document.getElementById('edge-right');
 
-  const topCount = 12;
-  const bottomCount = 12;
-  const sideCount = 5;
+  function buildLights() {
+    const rect = stage.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    if (w < 40 || h < 40) return;
 
-  let stepIndex = 0;
+    const topCount = Math.max(5, Math.round((w - 96) / 38));
+    const bottomCount = Math.max(6, Math.round((w - 36) / 38));
+    const sideCount = Math.max(3, Math.round((h - 52) / 42));
 
-  function populateEdge(container, count, waveAmplitude = 0) {
-    container.innerHTML = '';
-    for (let i = 0; i < count; i++) {
-      const b = document.createElement('div');
-      b.className = 'bulb';
+    let stepIndex = 0;
+    const wirePaths = [];
 
-      const phaseOffset = -(stepIndex * 0.28);
-      b.style.animationDelay = `${phaseOffset}s, ${-(stepIndex * 0.2)}s`;
+    function renderEdge({ container, count, orientation, sag, reverseOrder }) {
+      container.innerHTML = '';
+      const cRect = container.getBoundingClientRect();
+      const cw = cRect.width;
+      const ch = cRect.height;
 
-      if (waveAmplitude > 0) {
-        const offsetY = Math.sin((i / Math.max(1, count - 1)) * Math.PI * 3) * waveAmplitude;
-        b.style.marginTop = `${Math.max(0, offsetY)}px`;
+      const ox = cRect.left - rect.left + 20;
+      const oy = cRect.top - rect.top + 20;
+
+      const points = [];
+      const indices = Array.from({ length: count }, (_, i) => i);
+      if (reverseOrder) indices.reverse();
+
+      indices.forEach((posIdx, orderIdx) => {
+        const t = count === 1 ? 0.5 : posIdx / (count - 1);
+        const sagOffset = Math.abs(Math.sin(t * Math.PI * 2)) * sag;
+
+        const b = document.createElement('div');
+        b.className = 'bulb';
+
+        let bx = 0, by = 0, rot = 0;
+
+        if (orientation === 'top') {
+          bx = t * (cw - 14);
+          by = 4 + sagOffset;
+          rot = Math.cos(t * Math.PI * 2) * -7;
+          points.push([ox + bx + 6.5, oy + by - 2]);
+        } else if (orientation === 'bottom') {
+          bx = t * (cw - 14);
+          by = 6 + sagOffset;
+          rot = Math.cos(t * Math.PI * 2) * -7;
+          points.push([ox + bx + 6.5, oy + by - 2]);
+        } else if (orientation === 'right') {
+          bx = 6 + sagOffset * 0.5;
+          by = t * (ch - 18);
+          rot = -90;
+          points.push([ox + bx + 13, oy + by + 9]);
+        } else if (orientation === 'left') {
+          bx = 8 - sagOffset * 0.5;
+          by = t * (ch - 18);
+          rot = 90;
+          points.push([ox + bx, oy + by + 9]);
+        }
+
+        b.style.left = `${bx}px`;
+        b.style.top = `${by}px`;
+        b.style.setProperty('--base-rot', `rotate(${rot}deg)`);
+
+        const totalStep = stepIndex + orderIdx;
+        b.style.animationDelay = `${-(totalStep * 0.28)}s, ${-(totalStep * 0.22)}s, ${-(totalStep * 0.35)}s`;
+
+        container.appendChild(b);
+      });
+
+      stepIndex += count;
+
+      if (reverseOrder) points.reverse();
+      if (points.length > 1) {
+        let d = `M ${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
+        for (let i = 0; i < points.length - 1; i++) {
+          const xc = (points[i][0] + points[i + 1][0]) / 2;
+          const yc = (points[i][1] + points[i + 1][1]) / 2;
+          d += ` Q ${points[i][0].toFixed(1)} ${points[i][1].toFixed(1)}, ${xc.toFixed(1)} ${yc.toFixed(1)}`;
+        }
+        const last = points[points.length - 1];
+        d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+        wirePaths.push(`<path d="${d}" fill="none" stroke="#181c24" stroke-width="2.2" stroke-linecap="round"/>`);
       }
-
-      container.appendChild(b);
-      stepIndex++;
     }
+
+    renderEdge({ container: topEl, count: topCount, orientation: 'top', sag: 6, reverseOrder: false });
+    renderEdge({ container: rightEl, count: sideCount, orientation: 'right', sag: 4, reverseOrder: false });
+    renderEdge({ container: bottomEl, count: bottomCount, orientation: 'bottom', sag: 6, reverseOrder: true });
+    renderEdge({ container: leftEl, count: sideCount, orientation: 'left', sag: 4, reverseOrder: true });
+
+    wireSvg.innerHTML = wirePaths.join('');
   }
 
-  populateEdge(topEl, topCount, 5);
-  populateEdge(bottomEl, bottomCount, 5);
-  populateEdge(leftEl, sideCount, 0);
-  populateEdge(rightEl, sideCount, 0);
-
+  /* ================= KÖNNYŰ HÓESÉS (STREAM-BARÁT) ================= */
   const canvas = document.getElementById('snow-canvas');
   const ctx = canvas.getContext('2d');
   let W = 600;
   let H = 360;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   const flakes = [];
-  const FLAKE_COUNT = 38;
+  const FLAKE_COUNT = 34;
+
+  function createFlake(randomY = true) {
+    const isSoft = Math.random() < 0.2;
+    return {
+      x: Math.random() * W,
+      y: randomY ? Math.random() * H : -10,
+      r: isSoft ? (Math.random() * 2 + 2.2) : (Math.random() * 1.5 + 0.8),
+      vy: isSoft ? (Math.random() * 0.75 + 0.5) : (Math.random() * 0.48 + 0.25),
+      vx: (Math.random() - 0.5) * 0.28,
+      alpha: isSoft ? 0.28 : (Math.random() * 0.55 + 0.25),
+      phase: Math.random() * Math.PI * 2,
+      soft: isSoft
+    };
+  }
 
   function resetFlakes() {
     flakes.length = 0;
     for (let i = 0; i < FLAKE_COUNT; i++) {
-      flakes.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: Math.random() * 2.2 + 0.9,
-        vy: Math.random() * 0.7 + 0.3,
-        vx: (Math.random() - 0.5) * 0.35,
-        alpha: Math.random() * 0.65 + 0.25,
-        phase: Math.random() * Math.PI * 2
-      });
+      flakes.push(createFlake(true));
     }
   }
 
@@ -343,28 +543,38 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       resetFlakes();
     }
+    buildLights();
   }
 
   syncSize();
   if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(syncSize).observe(canvas);
+    new ResizeObserver(syncSize).observe(stage);
   }
   window.addEventListener('resize', syncSize);
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    for (const f of flakes) {
-      f.phase += 0.025;
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.phase += 0.022;
       f.y += f.vy;
       f.x += f.vx + Math.sin(f.phase) * 0.25;
 
-      if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
-      if (f.x > W) f.x = 0;
-      if (f.x < 0) f.x = W;
+      if (f.y > H + 8) {
+        flakes[i] = createFlake(false);
+        continue;
+      }
+      if (f.x > W + 8) f.x = -8;
+      if (f.x < -8) f.x = W + 8;
+
+      const nx = (f.x / W) - 0.5;
+      const ny = (f.y / H) - 0.5;
+      const distFromCenter = Math.min(1, Math.sqrt(nx * nx + ny * ny) * 2.1);
+      const effectiveAlpha = f.alpha * (0.25 + 0.75 * distFromCenter);
 
       ctx.beginPath();
-      ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${effectiveAlpha.toFixed(3)})`;
+      ctx.arc(f.x, f.y, f.soft ? f.r * 1.3 : f.r, 0, Math.PI * 2);
       ctx.fill();
     }
     requestAnimationFrame(draw);
