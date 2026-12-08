@@ -2,15 +2,15 @@
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
-<title>Prémium Karácsonyi Facecam Keret — Hógolyódobó Mikulás</title>
+<title>Prémium Karácsonyi Facecam Keret — Két Télapó Sapkával</title>
 <style>
   :root {
     --bar-w: 14px;
     --stripe-a: #d91627;
     --stripe-b: #f8fafc;
     --border-radius: 14px;
-    /* 0 = rejtett streamben, 0.25 = halvány segédvonal */
-    --guide-opacity: 0;
+    /* Kapcsold true/false-ra a kamera szélének pontos beállításához */
+    --guide-opacity: 0; /* 0 = rejtett streamben, 0.25 = halvány segédvonal */
   }
 
   * {
@@ -35,7 +35,6 @@
     height: calc(100% - 84px);
     margin-top: 16px;
     background: transparent;
-    will-change: transform;
   }
 
   /* Opcionális belső segédkeret a facecam pontos illesztéséhez */
@@ -184,7 +183,7 @@
     50% { transform: scaleX(-1) rotate(-11.5deg); }
   }
 
-  /* ================= KÖRBEFUTÓ ÉGŐSOR ================= */
+  /* ================= KÖRBEFUTÓ ÉGŐSOR (GPU-KÍMÉLŐ) ================= */
   .wire-svg {
     position: absolute;
     inset: -20px;
@@ -229,6 +228,7 @@
     width: 28px;
   }
 
+  /* Fix radiális gradiens + fényudvar, animációban csak brightness/opacity és finom lengés */
   .bulb {
     position: absolute;
     width: 13px;
@@ -295,129 +295,7 @@
     50% { filter: brightness(1.22); }
   }
 
-  /* ================= HÓGOLYÓDOBÓ MIKULÁS ================= */
-  .santa-thrower {
-    position: absolute;
-    width: 158px;
-    height: 158px;
-    z-index: 28;
-    pointer-events: none;
-    opacity: 0;
-    will-change: transform, opacity;
-    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.48));
-  }
-
-  .santa-thrower svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-
-  .santa-body-group {
-    transform-origin: 78px 116px;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .santa-thrower.is-aiming .santa-body-group {
-    transform: translate(-3px, 2px) rotate(-5deg);
-  }
-
-  .santa-thrower.is-winding .santa-body-group {
-    transform: translate(-5px, 3px) rotate(-8deg);
-  }
-
-  .santa-thrower.is-throwing .santa-body-group {
-    transform: translate(6px, -2px) rotate(9deg);
-  }
-
-  .santa-thrower.is-followthrough .santa-body-group {
-    transform: translate(3px, 1px) rotate(4deg);
-  }
-
-  .santa-arm {
-    transform-origin: 58px 86px;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .santa-thrower.is-aiming .santa-arm {
-    transform: rotate(-18deg);
-  }
-
-  .santa-thrower.is-winding .santa-arm {
-    transform: rotate(-64deg);
-  }
-
-  .santa-thrower.is-throwing .santa-arm {
-    transform: rotate(36deg);
-    transition: transform 0.11s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .santa-thrower.is-followthrough .santa-arm {
-    transform: rotate(18deg);
-    transition: transform 0.28s ease-out;
-  }
-
-  .santa-hand-snowball {
-    transition: opacity 0.08s ease, transform 0.14s ease;
-    transform-origin: 36px 52px;
-  }
-
-  .santa-thrower.is-throwing .santa-hand-snowball,
-  .santa-thrower.is-followthrough .santa-hand-snowball {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-
-  .santa-brow-l,
-  .santa-brow-r {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 0.18s ease;
-  }
-
-  .santa-thrower.is-aiming .santa-brow-l,
-  .santa-thrower.is-winding .santa-brow-l {
-    transform: translateY(1.2px) rotate(9deg);
-  }
-
-  .santa-thrower.is-aiming .santa-brow-r,
-  .santa-thrower.is-winding .santa-brow-r {
-    transform: translateY(1.2px) rotate(-9deg);
-  }
-
-  .santa-thrower.is-throwing .santa-brow-l,
-  .santa-thrower.is-throwing .santa-brow-r {
-    transform: translateY(-1px) rotate(0deg);
-  }
-
-  .santa-mouth {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 0.16s ease;
-  }
-
-  .santa-thrower.is-throwing .santa-mouth {
-    transform: scale(1.18, 1.25);
-  }
-
-  /* ================= REPÜLŐ HÓGOLYÓ ================= */
-  .thrown-snowball {
-    position: absolute;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    z-index: 32;
-    pointer-events: none;
-    opacity: 0;
-    will-change: transform, opacity, filter;
-    background:
-      radial-gradient(circle at var(--hl-x, 32%) var(--hl-y, 28%), rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.92) 42%, rgba(186, 205, 224, 0.88) 78%, rgba(120, 144, 170, 0.92) 100%);
-    box-shadow:
-      inset var(--sh-x, -3px) var(--sh-y, -3px) 7px rgba(71, 85, 105, 0.45),
-      0 var(--drop-y, 6px) var(--blur-r, 12px) rgba(15, 23, 42, 0.36);
-  }
-
-  /* Hóesés és lencse-becsapódás vászon */
+  /* Hóesés canvas */
   #snow-canvas {
     position: absolute;
     inset: -32px;
@@ -425,15 +303,6 @@
     height: calc(100% + 64px);
     pointer-events: none;
     z-index: 16;
-  }
-
-  #splat-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 29;
   }
 </style>
 </head>
@@ -485,9 +354,12 @@
       </defs>
       <path d="M22 78 C25 22, 76 10, 102 44 C84 48, 74 62, 78 78 Z" fill="url(#hatRedL)"/>
       <path d="M46 66 C56 54, 72 46, 94 45" stroke="#850a15" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+      <!-- Kis arany csengő a szőrme szélén -->
       <circle cx="80" cy="88" r="6.5" fill="url(#bellGradL)"/>
       <circle cx="80" cy="91.5" r="1.8" fill="#422006"/>
+      <!-- Bolyhos bojt -->
       <circle cx="103" cy="46" r="12" fill="url(#furGradL)"/>
+      <!-- Szőrme szegély -->
       <rect x="11" y="70" width="78" height="21" rx="10.5" fill="url(#furGradL)"/>
     </svg>
 
@@ -528,85 +400,6 @@
     <div class="string-edge string-left" id="edge-left"></div>
 
     <canvas id="snow-canvas"></canvas>
-    <canvas id="splat-canvas"></canvas>
-
-    <!-- Hógolyódobó Mikulás -->
-    <div class="santa-thrower" id="santa-thrower" aria-hidden="true">
-      <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="suitGrad" x1="40" y1="84" x2="118" y2="152" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ef233c"/>
-            <stop offset="55%" stop-color="#c91224"/>
-            <stop offset="100%" stop-color="#760813"/>
-          </linearGradient>
-          <radialGradient id="faceGrad" cx="42%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#ffe0c8"/>
-            <stop offset="68%" stop-color="#f3b892"/>
-            <stop offset="100%" stop-color="#cf8a63"/>
-          </radialGradient>
-          <linearGradient id="beardGrad" x1="48" y1="74" x2="108" y2="124" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="65%" stop-color="#eef2f6"/>
-            <stop offset="100%" stop-color="#cbd5e1"/>
-          </linearGradient>
-          <linearGradient id="capGrad" x1="46" y1="16" x2="128" y2="66" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ff3b4b"/>
-            <stop offset="55%" stop-color="#cc1426"/>
-            <stop offset="100%" stop-color="#780712"/>
-          </linearGradient>
-          <radialGradient id="ballGrad" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="65%" stop-color="#f1f5f9"/>
-            <stop offset="100%" stop-color="#cbd5e1"/>
-          </radialGradient>
-        </defs>
-
-        <g class="santa-body-group">
-          <path d="M44 154 C46 112, 58 92, 80 92 C102 92, 114 112, 116 154 Z" fill="url(#suitGrad)"/>
-          <path d="M68 95 L80 124 L92 95" fill="#f8fafc" opacity="0.92"/>
-          <rect x="49" y="122" width="62" height="10" rx="2" fill="#1e293b"/>
-          <rect x="72" y="120" width="16" height="14" rx="2.5" stroke="#eab308" stroke-width="3" fill="none"/>
-
-          <ellipse cx="78" cy="68" rx="21" ry="22" fill="url(#faceGrad)"/>
-          <circle cx="65" cy="73" r="4.2" fill="#fb7185" opacity="0.28"/>
-          <circle cx="91" cy="73" r="4.2" fill="#fb7185" opacity="0.28"/>
-
-          <circle cx="69" cy="65" r="2.7" fill="#1e293b"/>
-          <circle cx="68.2" cy="64.1" r="0.9" fill="#ffffff"/>
-          <circle cx="87" cy="65" r="2.7" fill="#1e293b"/>
-          <circle cx="86.2" cy="64.1" r="0.9" fill="#ffffff"/>
-
-          <path class="santa-brow-l" d="M63 60 Q69 57.5 74 60" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
-          <path class="santa-brow-r" d="M82 60 Q87 57.5 93 60" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
-
-          <ellipse cx="78" cy="70.5" rx="5.2" ry="4.2" fill="#e59872"/>
-          <ellipse cx="76.5" cy="69.2" rx="1.8" ry="1.2" fill="#fff1f2" opacity="0.7"/>
-
-          <path class="santa-mouth" d="M72 78 Q78 82 84 78" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-
-          <path d="M54 73 C51 94, 59 116, 78 119 C97 116, 105 94, 102 73 C95 79, 86 77, 78 81 C70 77, 61 79, 54 73 Z" fill="url(#beardGrad)"/>
-          <path d="M63 82 C68 96, 73 105, 78 112" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
-          <path d="M93 82 C88 96, 83 105, 78 112" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
-          <path d="M78 75 C71 74, 63 77, 60 82 C66 83, 73 81, 78 78 C83 81, 90 83, 96 82 C93 77, 85 74, 78 75 Z" fill="#ffffff"/>
-
-          <path d="M54 54 C56 22, 96 14, 122 42 C104 44, 96 50, 98 56 Z" fill="url(#capGrad)"/>
-          <circle cx="124" cy="43" r="8.5" fill="#ffffff"/>
-          <rect x="50" y="48" width="54" height="12" rx="6" fill="#f8fafc"/>
-
-          <g class="santa-arm">
-            <path d="M62 94 C48 92, 36 80, 34 62" stroke="url(#suitGrad)" stroke-width="13" stroke-linecap="round"/>
-            <circle cx="34" cy="59" r="7.5" fill="url(#faceGrad)"/>
-            <g class="santa-hand-snowball">
-              <circle cx="34" cy="48" r="10.5" fill="url(#ballGrad)"/>
-              <circle cx="31" cy="45" r="3" fill="#ffffff" opacity="0.85"/>
-            </g>
-          </g>
-        </g>
-      </svg>
-    </div>
-
-    <!-- Repülő hógolyó -->
-    <div class="thrown-snowball" id="thrown-snowball" aria-hidden="true"></div>
   </div>
 
 <script>
@@ -708,28 +501,14 @@
     wireSvg.innerHTML = wirePaths.join('');
   }
 
-  /* ================= HÓESÉS ÉS BECSAPÓDÁS VÁSZNOK ================= */
+  /* ================= KÖNNYŰ HÓESÉS (STREAM-BARÁT) ================= */
   const canvas = document.getElementById('snow-canvas');
   const ctx = canvas.getContext('2d');
-  const splatCanvas = document.getElementById('splat-canvas');
-  const sctx = splatCanvas.getContext('2d');
-
   let W = 600;
   let H = 360;
-  let SW = 516;
-  let SH = 276;
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-
   const flakes = [];
   const FLAKE_COUNT = 34;
-
-  const splats = [];
-  const puffs = [];
-  const flashes = [];
-
-  let shakeTimeLeft = 0;
-  let shakeDuration = 0.24;
-  let shakeMagnitude = 1.6;
 
   function createFlake(randomY = true) {
     const isSoft = Math.random() < 0.2;
@@ -764,18 +543,6 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       resetFlakes();
     }
-
-    const sr = splatCanvas.getBoundingClientRect();
-    const nsw = Math.max(10, Math.round(sr.width));
-    const nsh = Math.max(10, Math.round(sr.height));
-    if (nsw !== SW || nsh !== SH) {
-      SW = nsw;
-      SH = nsh;
-      splatCanvas.width = Math.round(SW * dpr);
-      splatCanvas.height = Math.round(SH * dpr);
-      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
     buildLights();
   }
 
@@ -785,402 +552,7 @@
   }
   window.addEventListener('resize', syncSize);
 
-  /* ================= HÓGOLYÓDOBÓ MIKULÁS LOGIKA ================= */
-  const santaEl = document.getElementById('santa-thrower');
-  const ballEl = document.getElementById('thrown-snowball');
-
-  let santaState = 'idle';
-  let stateTimer = 0;
-  let flightElapsed = 0;
-  const flightDuration = 0.56;
-
-  let startX = 0, startY = 0;
-  let ctrlX = 0, ctrlY = 0;
-  let targetX = 0, targetY = 0;
-  let spinDeg = 0;
-  let spinSpeed = 520;
-  let activeSpot = null;
-
-  const peekSpots = [
-    { name: 'left-mid',    x: -54,        y: 0.42,       rot: 10,  flip: false },
-    { name: 'right-mid',   x: 'right-54', y: 0.44,       rot: -10, flip: true  },
-    { name: 'bottom-left', x: 18,         y: 'bottom-64',rot: 6,   flip: false },
-    { name: 'bottom-right',x: 'right-18', y: 'bottom-64',rot: -6,  flip: true  }
-  ];
-
-  function triggerMicroShake(mag = 1.6, dur = 0.24) {
-    shakeMagnitude = mag;
-    shakeDuration = dur;
-    shakeTimeLeft = dur;
-  }
-
-  function applyStageShake() {
-    if (shakeTimeLeft > 0) {
-      const k = shakeTimeLeft / shakeDuration;
-      const damp = k * k;
-      const dx = (Math.random() - 0.5) * 2 * shakeMagnitude * damp;
-      const dy = (Math.random() - 0.5) * 2 * shakeMagnitude * damp;
-      stage.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
-    } else {
-      stage.style.transform = '';
-    }
-  }
-
-  function setSantaPoseClass(cls) {
-    santaEl.classList.remove('is-aiming', 'is-winding', 'is-throwing', 'is-followthrough');
-    if (cls) santaEl.classList.add(cls);
-  }
-
-  function placeSantaAtSpot(spot) {
-    const w = stage.clientWidth;
-    const h = stage.clientHeight;
-
-    let sx = 0;
-    if (typeof spot.x === 'number') {
-      sx = spot.x;
-    } else if (spot.x.startsWith('right-')) {
-      const offset = parseFloat(spot.x.replace('right-', ''));
-      sx = w - 158 + offset;
-    }
-
-    let sy = 0;
-    if (typeof spot.y === 'number') {
-      sy = h * spot.y - 79;
-    } else if (spot.y.startsWith('bottom-')) {
-      const offset = parseFloat(spot.y.replace('bottom-', ''));
-      sy = Math.max(24, h - 158 + offset);
-    }
-
-    const scaleX = spot.flip ? -1 : 1;
-    santaEl.dataset.baseTransform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) scaleX(${scaleX}) rotate(${spot.rot}deg)`;
-    santaEl.style.transform = santaEl.dataset.baseTransform;
-    santaEl.style.opacity = '1';
-
-    const handLocalX = spot.flip ? (158 - 34) : 34;
-    const handLocalY = 48;
-    return {
-      x: sx + handLocalX,
-      y: sy + handLocalY
-    };
-  }
-
-  function spawnLensSplat(x, y) {
-    triggerMicroShake(1.6, 0.24);
-
-    flashes.push({
-      x,
-      y,
-      r: 12,
-      maxR: 62,
-      alpha: 0.42,
-      age: 0,
-      life: 0.22
-    });
-
-    const clumpCount = 7 + Math.floor(Math.random() * 5);
-    const clumps = [];
-    for (let i = 0; i < clumpCount; i++) {
-      const ang = (i / clumpCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.55;
-      const dist = i === 0 ? 0 : (8 + Math.random() * 24);
-      const rad = i === 0 ? (15 + Math.random() * 6) : (4.5 + Math.random() * 8.5);
-      clumps.push({
-        dx: Math.cos(ang) * dist,
-        dy: Math.sin(ang) * dist * 0.88,
-        r: rad,
-        scaleX: 0.78 + Math.random() * 0.52,
-        scaleY: 0.76 + Math.random() * 0.52,
-        rot: (Math.random() - 0.5) * 0.9,
-        wetness: 0.12 + Math.random() * 0.2
-      });
-    }
-
-    const dripCount = 4 + Math.floor(Math.random() * 3);
-    const drips = [];
-    for (let d = 0; d < dripCount; d++) {
-      const spreadX = (Math.random() - 0.5) * 34;
-      const startYOff = 4 + Math.random() * 14;
-      drips.push({
-        x: x + spreadX,
-        y: y + startYOff,
-        vy: 0,
-        r: 1.5 + Math.random() * 1.7,
-        length: 4 + Math.random() * 5,
-        alpha: 0.68 + Math.random() * 0.22,
-        delay: 0.65 + Math.random() * 1.35,
-        pauseTimer: 0,
-        nextPauseAt: 22 + Math.random() * 34,
-        stopped: false
-      });
-    }
-
-    splats.push({
-      x,
-      y,
-      clumps,
-      drips,
-      age: 0,
-      meltStart: 1.4,
-      meltDuration: 4.4,
-      maxAlpha: 0.92
-    });
-
-    for (let i = 0; i < 16; i++) {
-      const ang = Math.random() * Math.PI * 2;
-      const spd = 45 + Math.random() * 135;
-      puffs.push({
-        x,
-        y,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 18,
-        r: 1.6 + Math.random() * 3.4,
-        alpha: 0.78 + Math.random() * 0.2,
-        life: 0.34 + Math.random() * 0.28,
-        age: 0
-      });
-    }
-  }
-
-  function startSantaSequence() {
-    if (santaState !== 'idle') return;
-    activeSpot = peekSpots[Math.floor(Math.random() * peekSpots.length)];
-    placeSantaAtSpot(activeSpot);
-    setSantaPoseClass('is-aiming');
-    santaState = 'aiming';
-    stateTimer = 0.48;
-  }
-
-  function updateSanta(dt) {
-    if (santaState === 'idle') {
-      stateTimer -= dt;
-      if (stateTimer <= 0) {
-        startSantaSequence();
-      }
-      return;
-    }
-
-    stateTimer -= dt;
-
-    if (santaState === 'aiming' && stateTimer <= 0) {
-      santaState = 'winding';
-      setSantaPoseClass('is-winding');
-      stateTimer = 0.42;
-    } else if (santaState === 'winding' && stateTimer <= 0) {
-      const handPos = placeSantaAtSpot(activeSpot);
-      startX = handPos.x - 17;
-      startY = handPos.y - 17;
-
-      const w = stage.clientWidth;
-      const h = stage.clientHeight;
-      targetX = w * (0.28 + Math.random() * 0.44) - 17;
-      targetY = h * (0.26 + Math.random() * 0.44) - 17;
-
-      const midX = (startX + targetX) * 0.5;
-      const midY = (startY + targetY) * 0.5;
-      const arcLift = Math.min(68, Math.hypot(targetX - startX, targetY - startY) * 0.24);
-      ctrlX = midX + (Math.random() - 0.5) * 28;
-      ctrlY = midY - arcLift;
-
-      spinDeg = 0;
-      spinSpeed = (Math.random() < 0.5 ? -1 : 1) * (540 + Math.random() * 240);
-      flightElapsed = 0;
-
-      santaState = 'throwing';
-      setSantaPoseClass('is-throwing');
-      ballEl.style.opacity = '1';
-    } else if (santaState === 'throwing') {
-      flightElapsed += dt;
-      const rawT = Math.min(1, flightElapsed / flightDuration);
-      const t = Math.pow(rawT, 1.35);
-      const invT = 1 - t;
-
-      const bx = invT * invT * startX + 2 * invT * t * ctrlX + t * t * targetX;
-      const by = invT * invT * startY + 2 * invT * t * ctrlY + t * t * targetY;
-
-      const dxdt = 2 * invT * (ctrlX - startX) + 2 * t * (targetX - ctrlX);
-      const dydt = 2 * invT * (ctrlY - startY) + 2 * t * (targetY - ctrlY);
-      const speedNorm = Math.min(1, Math.hypot(dxdt, dydt) / 900);
-
-      const scale = 0.52 + Math.pow(rawT, 1.15) * 1.05;
-      spinDeg += spinSpeed * dt;
-
-      const hlX = 32 - Math.cos(spinDeg * Math.PI / 180) * 8;
-      const hlY = 28 - Math.sin(spinDeg * Math.PI / 180) * 8;
-      ballEl.style.setProperty('--hl-x', `${hlX.toFixed(1)}%`);
-      ballEl.style.setProperty('--hl-y', `${hlY.toFixed(1)}%`);
-      ballEl.style.setProperty('--drop-y', `${(4 + rawT * 10).toFixed(1)}px`);
-      ballEl.style.setProperty('--blur-r', `${(8 + rawT * 11).toFixed(1)}px`);
-
-      const motionBlur = speedNorm * 1.4;
-      ballEl.style.filter = motionBlur > 0.25 ? `blur(${motionBlur.toFixed(1)}px)` : 'none';
-      ballEl.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${spinDeg.toFixed(1)}deg)`;
-
-      if (rawT >= 1) {
-        ballEl.style.opacity = '0';
-        ballEl.style.filter = 'none';
-        spawnLensSplat(targetX + 17, targetY + 17);
-        santaState = 'followthrough';
-        setSantaPoseClass('is-followthrough');
-        stateTimer = 0.28;
-      }
-    } else if (santaState === 'followthrough' && stateTimer <= 0) {
-      santaState = 'hiding';
-      setSantaPoseClass('');
-      santaEl.style.opacity = '0';
-      stateTimer = 0.35;
-    } else if (santaState === 'hiding' && stateTimer <= 0) {
-      santaState = 'idle';
-      stateTimer = 11 + Math.random() * 14;
-    }
-  }
-
-  function updateAndDrawSplats(dt) {
-    sctx.clearRect(0, 0, SW, SH);
-
-    for (let i = flashes.length - 1; i >= 0; i--) {
-      const fl = flashes[i];
-      fl.age += dt;
-      if (fl.age >= fl.life) {
-        flashes.splice(i, 1);
-        continue;
-      }
-      const p = fl.age / fl.life;
-      const r = fl.r + (fl.maxR - fl.r) * (1 - Math.pow(1 - p, 2));
-      const a = fl.alpha * (1 - p);
-
-      const grad = sctx.createRadialGradient(fl.x, fl.y, 2, fl.x, fl.y, r);
-      grad.addColorStop(0, `rgba(255, 255, 255, ${a.toFixed(3)})`);
-      grad.addColorStop(0.65, `rgba(224, 242, 254, ${(a * 0.45).toFixed(3)})`);
-      grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-
-      sctx.fillStyle = grad;
-      sctx.beginPath();
-      sctx.arc(fl.x, fl.y, r, 0, Math.PI * 2);
-      sctx.fill();
-    }
-
-    for (let i = splats.length - 1; i >= 0; i--) {
-      const sp = splats[i];
-      sp.age += dt;
-
-      let meltFactor = 0;
-      if (sp.age > sp.meltStart) {
-        meltFactor = Math.min(1, (sp.age - sp.meltStart) / sp.meltDuration);
-      }
-
-      const bodyAlpha = sp.maxAlpha * (1 - Math.pow(meltFactor, 1.35));
-      const shrink = 1 - meltFactor * 0.24;
-
-      if (bodyAlpha > 0.015) {
-        for (let c = 0; c < sp.clumps.length; c++) {
-          const cl = sp.clumps[c];
-          const cx = sp.x + cl.dx * shrink;
-          const cy = sp.y + cl.dy * shrink + meltFactor * 4;
-          const rad = Math.max(1.2, cl.r * shrink);
-
-          sctx.save();
-          sctx.translate(cx, cy);
-          sctx.rotate(cl.rot);
-          sctx.scale(cl.scaleX, cl.scaleY);
-
-          const cGrad = sctx.createRadialGradient(0, -rad * 0.2, rad * 0.15, 0, 0, rad);
-          cGrad.addColorStop(0, `rgba(255, 255, 255, ${bodyAlpha.toFixed(3)})`);
-          cGrad.addColorStop(0.75, `rgba(241, 245, 249, ${(bodyAlpha * 0.88).toFixed(3)})`);
-          cGrad.addColorStop(1, `rgba(186, 205, 224, ${(bodyAlpha * cl.wetness).toFixed(3)})`);
-
-          sctx.fillStyle = cGrad;
-          sctx.beginPath();
-          sctx.arc(0, 0, rad, 0, Math.PI * 2);
-          sctx.fill();
-          sctx.restore();
-        }
-      }
-
-      let activeDrips = 0;
-      for (let d = 0; d < sp.drips.length; d++) {
-        const dr = sp.drips[d];
-        if (sp.age < dr.delay) {
-          activeDrips++;
-          continue;
-        }
-
-        if (!dr.stopped) {
-          if (dr.pauseTimer > 0) {
-            dr.pauseTimer -= dt;
-          } else {
-            dr.vy = Math.min(82, dr.vy + 46 * dt);
-            dr.y += dr.vy * dt;
-            dr.length = Math.min(14, dr.length + dr.vy * 0.04 * dt);
-
-            if (dr.y - sp.y >= dr.nextPauseAt && Math.random() < 0.06) {
-              dr.pauseTimer = 0.25 + Math.random() * 0.45;
-              dr.vy *= 0.25;
-              dr.nextPauseAt += 24 + Math.random() * 30;
-            }
-          }
-        }
-
-        const fadeOut = meltFactor > 0.55 ? Math.max(0, 1 - (meltFactor - 0.55) / 0.45) : 1;
-        const dAlpha = dr.alpha * fadeOut;
-
-        if (dAlpha > 0.02 && dr.y < SH + 16) {
-          activeDrips++;
-          sctx.save();
-          sctx.strokeStyle = `rgba(226, 239, 252, ${(dAlpha * 0.82).toFixed(3)})`;
-          sctx.lineWidth = Math.max(1, dr.r * 1.15);
-          sctx.lineCap = 'round';
-          sctx.beginPath();
-          sctx.moveTo(dr.x, dr.y - dr.length * 0.65);
-          sctx.lineTo(dr.x, dr.y);
-          sctx.stroke();
-
-          sctx.fillStyle = `rgba(248, 250, 252, ${dAlpha.toFixed(3)})`;
-          sctx.beginPath();
-          sctx.arc(dr.x, dr.y, dr.r, 0, Math.PI * 2);
-          sctx.fill();
-          sctx.restore();
-        }
-      }
-
-      if (bodyAlpha <= 0.015 && activeDrips === 0) {
-        splats.splice(i, 1);
-      }
-    }
-
-    for (let i = puffs.length - 1; i >= 0; i--) {
-      const pf = puffs[i];
-      pf.age += dt;
-      if (pf.age >= pf.life) {
-        puffs.splice(i, 1);
-        continue;
-      }
-      pf.x += pf.vx * dt;
-      pf.y += pf.vy * dt;
-      pf.vy += 170 * dt;
-      pf.vx *= 0.96;
-
-      const p = pf.age / pf.life;
-      const a = pf.alpha * (1 - p);
-      sctx.beginPath();
-      sctx.fillStyle = `rgba(255, 255, 255, ${a.toFixed(3)})`;
-      sctx.arc(pf.x, pf.y, pf.r * (1 - p * 0.4), 0, Math.PI * 2);
-      sctx.fill();
-    }
-  }
-
-  let lastTime = performance.now();
-  stateTimer = 5 + Math.random() * 5;
-
-  function draw(now) {
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-    lastTime = now;
-
-    if (shakeTimeLeft > 0) {
-      shakeTimeLeft = Math.max(0, shakeTimeLeft - dt);
-    }
-    applyStageShake();
-
-    updateSanta(dt);
-
+  function draw() {
     ctx.clearRect(0, 0, W, H);
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
@@ -1205,13 +577,10 @@
       ctx.arc(f.x, f.y, f.soft ? f.r * 1.3 : f.r, 0, Math.PI * 2);
       ctx.fill();
     }
-
-    updateAndDrawSplats(dt);
-
     requestAnimationFrame(draw);
   }
 
-  requestAnimationFrame(draw);
+  draw();
 </script>
 </body>
 </html>
